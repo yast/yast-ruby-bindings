@@ -55,13 +55,6 @@ YRuby * YRuby::_yRuby = 0;
 bool YRuby::_y_ruby_finalized = false;
 bool YRuby::_y_in_yast = false;
 
-static const rb_data_type_t ycp_references_type = {
-  "YRuby::ycp_references",
-  { YRuby::gc_mark, YRuby::gc_free, NULL },
-  NULL, NULL,
-  RUBY_TYPED_FREE_IMMEDIATELY
-};
-
 YRuby::YRuby()
 {
   y2debug( "Initializing ruby interpreter." );
@@ -92,6 +85,13 @@ YRuby::YRuby()
     y2_require("enc/trans/transdb.so");
     rb_enc_find_index("encdb");
   }
+
+  static const rb_data_type_t ycp_references_type = {
+    "YRuby::ycp_references",
+    { gc_mark, gc_free, NULL },
+    NULL, NULL,
+    RUBY_TYPED_FREE_IMMEDIATELY
+  };
 
   VALUE ycp_references = TypedData_Wrap_Struct(rb_cObject, &ycp_references_type, & value_references_from_ycp);
   rb_global_variable(&ycp_references);
