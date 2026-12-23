@@ -15,5 +15,7 @@ describe "UIShortcutsTest" do
   it "tests shortcuts" do
     expect(HBox()).to eq(Yast::Term.new(:HBox))
     expect(HBox("test")).to eq(Yast::Term.new(:HBox, "test"))
+    expect(Id("test")).to eq(Yast::Term.new(:id, "test"))
+    expect(Opt("test")).to eq(Yast::Term.new(:opt, "test"))
   end
 end
