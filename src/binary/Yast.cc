@@ -501,7 +501,7 @@ y2dir_paths( VALUE self )
 static VALUE byteblock_to_s(VALUE self)
 {
   YCPByteblock *bb;
-  Data_Get_Struct(self, YCPByteblock, bb);
+  TypedData_Get_Struct(self, YCPByteblock, &y2_bb_type, bb);
 
   if (bb)
     return yrb_utf8_str_new((*bb)->toString());
@@ -513,7 +513,7 @@ static VALUE byteblock_to_s(VALUE self)
 static VALUE ref_call( int argc, VALUE *argv, VALUE self )
 {
   SymbolEntry *se;
-  Data_Get_Struct(self, SymbolEntry, se);
+  TypedData_Get_Struct(self, SymbolEntry, &y2_ref_type, se);
   if (se->isFunction())
   {
     Y2Function* call = ((Y2Namespace*)(se->nameSpace()))->createFunctionCall(se->name(), se->type());
@@ -539,7 +539,7 @@ static VALUE ref_call( int argc, VALUE *argv, VALUE self )
 static VALUE code_call( int argc, VALUE *argv, VALUE self )
 {
   YCPCode *yc;
-  Data_Get_Struct(self, YCPCode, yc);
+  TypedData_Get_Struct(self, YCPCode, &y2_yc_type, yc);
   if (yc)
     return ycpvalue_2_rbvalue((*yc)->evaluate());
   else

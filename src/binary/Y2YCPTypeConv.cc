@@ -89,6 +89,13 @@ rb_ref_free(void *p)
   delete ref;
 }
 
+const rb_data_type_t y2_ref_type = {
+  "Yast::YReference",
+  { NULL, rb_ref_free, NULL },
+  NULL, NULL,
+  RUBY_TYPED_FREE_IMMEDIATELY
+};
+
 extern "C" VALUE
 ycp_ref_to_rb_ref( YCPReference ycpref )
 {
@@ -104,7 +111,7 @@ ycp_ref_to_rb_ref( YCPReference ycpref )
   // create copy of SE to prevent deallocation as we do not store it in smart pointer in ruby,
   // so create new copy see bsc#935385
   SymbolEntry *sec = new SymbolEntry(se->nameSpace(), se->position(), se->name(), se->category(), se->type());
-  return Data_Wrap_Struct(cls, 0, rb_ref_free, (void*)sec);
+  return TypedData_Wrap_Struct(cls, &y2_ref_type, (void*)sec);
 }
 
 extern "C" void
@@ -113,6 +120,13 @@ rb_bb_free(void *p)
   YCPByteblock *bb = (YCPByteblock*) p;
   delete bb;
 }
+
+const rb_data_type_t y2_bb_type = {
+  "Yast::Byteblock",
+  { NULL, rb_bb_free, NULL },
+  NULL, NULL,
+  RUBY_TYPED_FREE_IMMEDIATELY
+};
 
 extern "C" VALUE
 ycp_bb_to_rb_bb( YCPByteblock ycpbb )
@@ -125,7 +139,7 @@ ycp_bb_to_rb_bb( YCPByteblock ycpbb )
 
   VALUE yast = rb_define_module("Yast");
   VALUE cls = rb_const_get(yast, rb_intern("Byteblock"));
-  return Data_Wrap_Struct(cls, 0, rb_bb_free, new YCPByteblock(ycpbb->value(), ycpbb->size()));
+  return TypedData_Wrap_Struct(cls, &y2_bb_type, new YCPByteblock(ycpbb->value(), ycpbb->size()));
 }
 
 extern "C" void
@@ -134,6 +148,13 @@ rb_yc_free(void *p)
   YCPCode *yc = (YCPCode*) p;
   delete yc;
 }
+
+const rb_data_type_t y2_yc_type = {
+  "Yast::YCode",
+  { NULL, rb_yc_free, NULL },
+  NULL, NULL,
+  RUBY_TYPED_FREE_IMMEDIATELY
+};
 
 extern "C" VALUE
 ycp_code_to_rb_code( YCPCode ycode )
@@ -147,7 +168,7 @@ ycp_code_to_rb_code( YCPCode ycode )
   VALUE yast = rb_define_module("Yast");
   VALUE cls = rb_const_get(yast, rb_intern("YCode"));
   YCPCode * yc = new YCPCode(ycode);
-  VALUE res = Data_Wrap_Struct(cls, 0, rb_yc_free, yc);
+  VALUE res = TypedData_Wrap_Struct(cls, &y2_yc_type, yc);
   rb_obj_call_init(res,0, NULL);
   return res;
 }
@@ -158,6 +179,13 @@ rb_ext_free(void *p)
   YCPExternal *ext = (YCPExternal*) p;
   delete ext;
 }
+
+const rb_data_type_t y2_ext_type = {
+  "Yast::External",
+  { NULL, rb_ext_free, NULL },
+  NULL, NULL,
+  RUBY_TYPED_FREE_IMMEDIATELY
+};
 
 extern "C" VALUE
 ycp_ext_to_rb_ext( YCPExternal ext )
@@ -171,7 +199,7 @@ ycp_ext_to_rb_ext( YCPExternal ext )
 
   VALUE yast = rb_define_module("Yast");
   VALUE cls = rb_const_get(yast, rb_intern("External"));
-  VALUE tdata = Data_Wrap_Struct(cls, 0, rb_ext_free, new YCPExternal(ext));
+  VALUE tdata = TypedData_Wrap_Struct(cls, &y2_ext_type, new YCPExternal(ext));
   VALUE argv[] = {yrb_utf8_str_new(ext->magic())};
   rb_obj_call_init(tdata, 1, argv);
   return tdata;
