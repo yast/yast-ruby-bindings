@@ -86,7 +86,14 @@ YRuby::YRuby()
     rb_enc_find_index("encdb");
   }
 
-  VALUE ycp_references = Data_Wrap_Struct(rb_cObject, gc_mark, gc_free, & value_references_from_ycp);
+  static const rb_data_type_t ycp_references_type = {
+    "YRuby::ycp_references",
+    { gc_mark, gc_free, NULL },
+    NULL, NULL,
+    RUBY_TYPED_FREE_IMMEDIATELY
+  };
+
+  VALUE ycp_references = TypedData_Wrap_Struct(rb_cObject, &ycp_references_type, & value_references_from_ycp);
   rb_global_variable(&ycp_references);
 }
 

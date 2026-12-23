@@ -32,4 +32,9 @@ as published by the Free Software Foundation; either version
 extern "C" VALUE
 ycpvalue_2_rbvalue( YCPValue ycpval );
 
+extern const rb_data_type_t y2_ref_type;
+extern const rb_data_type_t y2_bb_type;
+extern const rb_data_type_t y2_yc_type;
+extern const rb_data_type_t y2_ext_type;
+
 #endif

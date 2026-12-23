@@ -44,6 +44,7 @@ as published by the Free Software Foundation; either version
 #include "YRuby.h"
 
 #include "Y2RubyTypeConv.h"
+#include "Y2YCPTypeConv.h"
 #include "Y2RubyReference.h"
 
 #define IS_A(obj,klass) ((rb_obj_is_kind_of((obj),(klass))==Qtrue)?1:0)
@@ -149,21 +150,21 @@ static YCPValue rbargreference_2_ycpreference( VALUE value )
 static YCPValue rbyreference_2_ycpreference( VALUE value )
 {
   SymbolEntry *se;
-  Data_Get_Struct(value, SymbolEntry, se);
+  TypedData_Get_Struct(value, SymbolEntry, &y2_ref_type, se);
   return YCPReference(se);
 }
 
 static YCPValue rbexternal_2_ycpexternal( VALUE value )
 {
   YCPExternal *payload;
-  Data_Get_Struct(value, YCPExternal, payload);
+  TypedData_Get_Struct(value, YCPExternal, &y2_ext_type, payload);
   return *payload;
 }
 
 static YCPValue rbbyteblock_2_ycpbyteblock( VALUE value )
 {
   YCPByteblock *payload;
-  Data_Get_Struct(value, YCPByteblock, payload);
+  TypedData_Get_Struct(value, YCPByteblock, &y2_bb_type, payload);
   return *payload;
 }
 
