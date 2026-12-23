@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Wed Dec 23 15:21:58 UTC 2026 - Josef Reidinger <jreidinger@suse.com>
+
+- Adapt to ruby 4.1 (bsc#1297422)
+- 5.0.7
+
+-------------------------------------------------------------------
 Thu Jan 15 08:26:47 UTC 2026 - Ladislav Slezák <lslezak@suse.com>
 
 - Drop libyui dependency in SLES (related to bsc#1254978)
