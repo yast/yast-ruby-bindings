@@ -1,0 +1,1 @@
+Yast::WFM.Args.first

@@ -39,6 +39,7 @@ as published by the Free Software Foundation; either version
 #include <ycp/Import.h>
 
 #include <cassert>
+#include <cstring>
 
 #include "YRuby.h"
 
@@ -82,10 +83,21 @@ ycp_term_to_rb_term( YCPTerm ycpterm )
   return rb_class_new_instance(RARRAY_LEN(params), RARRAY_PTR(params),cls);
 }
 
+void *
+yrb_unwrap( VALUE value, const rb_data_type_t *type )
+{
+  if (!RB_TYPE_P(value, T_DATA) || !RTYPEDDATA_P(value) ||
+      strcmp(RTYPEDDATA_TYPE(value)->wrap_struct_name, type->wrap_struct_name) != 0)
+    rb_raise(rb_eTypeError, "wrong argument type %s (expected %s)",
+      rb_obj_classname(value), type->wrap_struct_name);
+
+  return RTYPEDDATA_DATA(value);
+}
+
 extern "C" void
 rb_ref_free(void *p)
 {
-  SymbolEntry *ref = (SymbolEntry*) p;
+  SymbolEntryPtr *ref = (SymbolEntryPtr*) p;
   delete ref;
 }
 
@@ -107,11 +119,7 @@ ycp_ref_to_rb_ref( YCPReference ycpref )
 
   VALUE yast = rb_define_module("Yast");
   VALUE cls = rb_const_get(yast, rb_intern("YReference"));
-  SymbolEntryPtr se = ycpref->entry();
-  // create copy of SE to prevent deallocation as we do not store it in smart pointer in ruby,
-  // so create new copy see bsc#935385
-  SymbolEntry *sec = new SymbolEntry(se->nameSpace(), se->position(), se->name(), se->category(), se->type());
-  return TypedData_Wrap_Struct(cls, &y2_ref_type, (void*)sec);
+  return TypedData_Wrap_Struct(cls, &y2_ref_type, new SymbolEntryPtr(ycpref->entry()));
 }
 
 extern "C" void
@@ -199,6 +207,8 @@ ycp_ext_to_rb_ext( YCPExternal ext )
 
   VALUE yast = rb_define_module("Yast");
   VALUE cls = rb_const_get(yast, rb_intern("External"));
+  // not possible in Init_yastx, the class is defined in yast/external.rb
+  rb_undef_alloc_func(cls);
   VALUE tdata = TypedData_Wrap_Struct(cls, &y2_ext_type, new YCPExternal(ext));
   VALUE argv[] = {yrb_utf8_str_new(ext->magic())};
   rb_obj_call_init(tdata, 1, argv);
