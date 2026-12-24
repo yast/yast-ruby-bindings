@@ -149,8 +149,8 @@ static YCPValue rbargreference_2_ycpreference( VALUE value )
 
 static YCPValue rbyreference_2_ycpreference( VALUE value )
 {
-  SymbolEntry *se = (SymbolEntry*) yrb_unwrap(value, &y2_ref_type);
-  return YCPReference(se);
+  SymbolEntryPtr *se = (SymbolEntryPtr*) yrb_unwrap(value, &y2_ref_type);
+  return YCPReference(*se);
 }
 
 static YCPValue rbexternal_2_ycpexternal( VALUE value )

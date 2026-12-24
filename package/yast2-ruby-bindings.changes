@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 24 09:02:58 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
+
+- Fixed a crash when a client returns or passes on a reference
+  which it got as an argument (related to bsc#935385)
+- 5.0.9
+
+-------------------------------------------------------------------
 Thu Dec 24 08:52:55 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
 
 - Fixed "wrong argument type Yast::YCode (expected Yast::YCode)"

@@ -511,7 +511,7 @@ static VALUE byteblock_to_s(VALUE self)
 
 static VALUE ref_call( int argc, VALUE *argv, VALUE self )
 {
-  SymbolEntry *se = (SymbolEntry*) yrb_unwrap(self, &y2_ref_type);
+  SymbolEntryPtr &se = *(SymbolEntryPtr*) yrb_unwrap(self, &y2_ref_type);
   if (se->isFunction())
   {
     Y2Function* call = ((Y2Namespace*)(se->nameSpace()))->createFunctionCall(se->name(), se->type());
