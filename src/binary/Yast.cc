@@ -700,14 +700,17 @@ extern "C"
 
     // Y2 references
     rb_cYReference = rb_define_class_under(rb_mYast, "YReference", rb_cObject);
+    rb_undef_alloc_func(rb_cYReference);
     rb_define_method(rb_cYReference, "call", RUBY_METHOD_FUNC(ref_call), -1);
 
     // Y2 code
     rb_cYCode = rb_define_class_under(rb_mYast, "YCode", rb_cObject);
+    rb_undef_alloc_func(rb_cYCode);
     rb_define_method(rb_cYCode, "call", RUBY_METHOD_FUNC(code_call), -1);
 
     //Byteblock
     rb_cByteblock = rb_define_class_under(rb_mYast, "Byteblock", rb_cObject);
+    rb_undef_alloc_func(rb_cByteblock);
     rb_define_method(rb_cByteblock, "to_s", RUBY_METHOD_FUNC(byteblock_to_s), 0);
   }
 }

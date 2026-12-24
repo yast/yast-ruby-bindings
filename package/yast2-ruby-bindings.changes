@@ -4,6 +4,7 @@ Thu Dec 24 08:52:55 UTC 2026 - Bernhard Wiedemann <bwiedemann@suse.com>
 - Fixed "wrong argument type Yast::YCode (expected Yast::YCode)"
   errors when using YCode, Byteblock or YReference objects,
   a regression in 5.0.7 (gh#yast/yast-ruby-bindings#299)
+- Fixed "undefining the allocator of T_DATA class" warnings
 - 5.0.8
 
 -------------------------------------------------------------------

@@ -211,6 +211,8 @@ ycp_ext_to_rb_ext( YCPExternal ext )
 
   VALUE yast = rb_define_module("Yast");
   VALUE cls = rb_const_get(yast, rb_intern("External"));
+  // not possible in Init_yastx, the class is defined in yast/external.rb
+  rb_undef_alloc_func(cls);
   VALUE tdata = TypedData_Wrap_Struct(cls, &y2_ext_type, new YCPExternal(ext));
   VALUE argv[] = {yrb_utf8_str_new(ext->magic())};
   rb_obj_call_init(tdata, 1, argv);
