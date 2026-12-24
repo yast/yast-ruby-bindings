@@ -37,4 +37,15 @@ extern const rb_data_type_t y2_bb_type;
 extern const rb_data_type_t y2_yc_type;
 extern const rb_data_type_t y2_ext_type;
 
+/**
+ * Returns the C++ object wrapped in a Ruby object, raises TypeError if the value
+ * is not of the given type.
+ *
+ * Use it instead of TypedData_Get_Struct, which compares the addresses of the
+ * types. This file is linked into several shared objects and each of them has
+ * its own copy of the types above, so the names have to be compared instead.
+ */
+void *
+yrb_unwrap( VALUE value, const rb_data_type_t *type );
+
 #endif

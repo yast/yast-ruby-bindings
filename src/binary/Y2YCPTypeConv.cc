@@ -39,6 +39,7 @@ as published by the Free Software Foundation; either version
 #include <ycp/Import.h>
 
 #include <cassert>
+#include <cstring>
 
 #include "YRuby.h"
 
@@ -80,6 +81,17 @@ ycp_term_to_rb_term( YCPTerm ycpterm )
 //we need to pass array of parameters to work properly with unlimited params in ruby
   rb_ary_unshift(params, ID2SYM(rb_intern(ycpterm->name().c_str())));
   return rb_class_new_instance(RARRAY_LEN(params), RARRAY_PTR(params),cls);
+}
+
+void *
+yrb_unwrap( VALUE value, const rb_data_type_t *type )
+{
+  if (!RB_TYPE_P(value, T_DATA) || !RTYPEDDATA_P(value) ||
+      strcmp(RTYPEDDATA_TYPE(value)->wrap_struct_name, type->wrap_struct_name) != 0)
+    rb_raise(rb_eTypeError, "wrong argument type %s (expected %s)",
+      rb_obj_classname(value), type->wrap_struct_name);
+
+  return RTYPEDDATA_DATA(value);
 }
 
 extern "C" void
