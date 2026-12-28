@@ -26,7 +26,8 @@ jobs:
         # Enable installing docs...
         sed -i 's/\(rpm\.install\.excludedocs =\).*/\1 no/' /etc/zypp/zypp.conf
         # ... and reinstall the RPM containing the examples we use for tests
-        zypper --non-interactive in --force yast2-ycp-ui-bindings-devel
+        RUBY_VERSION=$(ruby -e "puts RbConfig::CONFIG['ruby_version']")
+        zypper --non-interactive in --force yast2-ycp-ui-bindings-devel "rubygem(ruby:$RUBY_VERSION:fast_gettext)" 
 
     - name: Package Build
       run:  yast-ci-cpp
