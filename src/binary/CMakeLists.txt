@@ -14,6 +14,7 @@ set(builtin_ruby_module_SRCS
   Y2YCPTypeConv.cc       # YCP.cc -> ycpvalue_2_rbvalue(), rbvalue_2_ycpvalue()
   Y2RubyReference.cc
   RubyLogger.cc
+  Y2RubyUtils.cc
 )
 
 set(ruby_yast_plugin_SRCS
