@@ -500,8 +500,7 @@ y2dir_paths( VALUE self )
 
 static VALUE byteblock_to_s(VALUE self)
 {
-  YCPByteblock *bb;
-  TypedData_Get_Struct(self, YCPByteblock, &y2_bb_type, bb);
+  YCPByteblock *bb = (YCPByteblock*) yrb_unwrap(self, &y2_bb_type);
 
   if (bb)
     return yrb_utf8_str_new((*bb)->toString());
@@ -512,8 +511,7 @@ static VALUE byteblock_to_s(VALUE self)
 
 static VALUE ref_call( int argc, VALUE *argv, VALUE self )
 {
-  SymbolEntry *se;
-  TypedData_Get_Struct(self, SymbolEntry, &y2_ref_type, se);
+  SymbolEntry *se = (SymbolEntry*) yrb_unwrap(self, &y2_ref_type);
   if (se->isFunction())
   {
     Y2Function* call = ((Y2Namespace*)(se->nameSpace()))->createFunctionCall(se->name(), se->type());
@@ -538,8 +536,7 @@ static VALUE ref_call( int argc, VALUE *argv, VALUE self )
 
 static VALUE code_call( int argc, VALUE *argv, VALUE self )
 {
-  YCPCode *yc;
-  TypedData_Get_Struct(self, YCPCode, &y2_yc_type, yc);
+  YCPCode *yc = (YCPCode*) yrb_unwrap(self, &y2_yc_type);
   if (yc)
     return ycpvalue_2_rbvalue((*yc)->evaluate());
   else
@@ -703,14 +700,17 @@ extern "C"
 
     // Y2 references
     rb_cYReference = rb_define_class_under(rb_mYast, "YReference", rb_cObject);
+    rb_undef_alloc_func(rb_cYReference);
     rb_define_method(rb_cYReference, "call", RUBY_METHOD_FUNC(ref_call), -1);
 
     // Y2 code
     rb_cYCode = rb_define_class_under(rb_mYast, "YCode", rb_cObject);
+    rb_undef_alloc_func(rb_cYCode);
     rb_define_method(rb_cYCode, "call", RUBY_METHOD_FUNC(code_call), -1);
 
     //Byteblock
     rb_cByteblock = rb_define_class_under(rb_mYast, "Byteblock", rb_cObject);
+    rb_undef_alloc_func(rb_cByteblock);
     rb_define_method(rb_cByteblock, "to_s", RUBY_METHOD_FUNC(byteblock_to_s), 0);
   }
 }

@@ -149,22 +149,19 @@ static YCPValue rbargreference_2_ycpreference( VALUE value )
 
 static YCPValue rbyreference_2_ycpreference( VALUE value )
 {
-  SymbolEntry *se;
-  TypedData_Get_Struct(value, SymbolEntry, &y2_ref_type, se);
+  SymbolEntry *se = (SymbolEntry*) yrb_unwrap(value, &y2_ref_type);
   return YCPReference(se);
 }
 
 static YCPValue rbexternal_2_ycpexternal( VALUE value )
 {
-  YCPExternal *payload;
-  TypedData_Get_Struct(value, YCPExternal, &y2_ext_type, payload);
+  YCPExternal *payload = (YCPExternal*) yrb_unwrap(value, &y2_ext_type);
   return *payload;
 }
 
 static YCPValue rbbyteblock_2_ycpbyteblock( VALUE value )
 {
-  YCPByteblock *payload;
-  TypedData_Get_Struct(value, YCPByteblock, &y2_bb_type, payload);
+  YCPByteblock *payload = (YCPByteblock*) yrb_unwrap(value, &y2_bb_type);
   return *payload;
 }
 
