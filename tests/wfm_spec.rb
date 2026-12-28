@@ -51,6 +51,21 @@ module Yast
         expect(WFM.CallFunction("wrong_result")).to eq false
       end
 
+      # in a separate process because a double free crashes the interpreter
+      it "can pass a function reference to a client and back" do
+        script = <<-'EOS'
+          require "./tests/test_helper"
+          require "yast/wfm"
+          ref = Yast::FunRef.new("abc".method(:+), "string (string)")
+          3.times { ref = Yast::WFM.CallFunction("return_argument", [ref]) }
+          GC.start
+          print ref.class, " ", ref.call("def")
+        EOS
+        output = IO.popen(["ruby", "-e", script, chdir: ROOT_DIR], &:read)
+        expect($?).to be_success
+        expect(output).to eq "Yast::YReference abcdef"
+      end
+
       it "raises error if first parameter is not string" do
         expect { WFM.CallFunction(:test_client) }.to raise_error(ArgumentError)
       end
